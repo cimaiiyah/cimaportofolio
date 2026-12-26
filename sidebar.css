@@ -14,7 +14,13 @@
   #real-site header .ul-list li{gap:10px;padding:clamp(5px,1.2vh,11px) 12px}
   #real-site header .ul-list li a{flex:1}
 
-  /* lebarkan isi halaman */
-  #real-site :is(.home,.about,.project,.services){margin:80px 40px}
-  #real-site .projects-container{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));max-width:1100px;width:100%}
+  /* semua bagian dibuat selebar halaman Home */
+  #real-site :is(.home,.about,.project,.services){margin:80px 40px;max-width:none}
+  #real-site .about .about-info2{width:100%;justify-content:space-between;gap:48px}
+  #real-site .about .about-text{flex:1;min-width:0;max-width:none}
+  #real-site .about .photo-container{flex:0 0 36%}
+  #real-site .about .photo-container img{width:100%;height:auto}
+  #real-site .projects-container{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));width:100%;max-width:none;margin:0}
+  #real-site #service .container, #real-site #contact .container{width:100%;max-width:none;padding:0 40px;box-sizing:border-box}
+  #real-site #service .container{padding:0}
 }
