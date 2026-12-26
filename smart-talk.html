@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Talk | cima codes</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#141414;color:#eee;font:15px Inter,system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:auto;padding:16px;gap:12px}
+header,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+a{color:#ffd1dc}
+#list{flex:1;overflow-y:auto;border:1px solid #2c2c2c;border-radius:16px;padding:16px}
+.msg{display:flex;gap:10px;margin-bottom:16px}
+.msg img{width:40px;height:40px;border-radius:50%}
+.msg.admin{flex-direction:row-reverse;text-align:right}
+.meta{font-size:12px;color:#999;margin-bottom:4px}
+.bubble{background:#262626;border-radius:12px;padding:10px 14px;display:inline-block;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.admin .bubble{background:#ffb6c8;color:#111}
+.badge{border:1px solid #ffb6c8;color:#ffb6c8;border-radius:99px;padding:0 6px;margin-left:6px}
+.acts{margin-top:4px}
+button{cursor:pointer;border:1px solid #333;background:#222;color:#eee;border-radius:10px;padding:8px 14px;font:inherit}
+.acts button{padding:2px 8px;font-size:12px;margin-right:4px}
+button.on{border-color:#e0436b}
+#form{display:flex;gap:8px;flex:1}
+input{flex:1;min-width:0;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:10px;color:#eee;font:inherit}
+[hidden]{display:none!important}
+button{transition:.2s}
+button:hover{transform:translateY(-2px);border-color:#ffb6c8}
+button:active{transform:scale(.96)}
+#guest{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+#guest span{width:100%}
+#guest button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:600;padding:12px}
+#guest [data-p="google"]{background:#fff;color:#111}
+#guest [data-p="google"] i{color:#ea4335}
+#guest [data-p="github"]{background:#24292f;color:#fff}
+#form button[type="submit"],#form button:not([type]){background:#ffb6c8;border-color:#ffb6c8;color:#111;font-weight:600}
+select{background:#222;color:#eee;border:1px solid #333;border-radius:10px;padding:6px;font:inherit}
+/* Dark Rose */
+html:not([data-theme]) body{background:radial-gradient(circle at 50% 15%,rgba(160,40,70,.55),transparent 60%),linear-gradient(#0a050a,#12060c) fixed}
+html:not([data-theme]) :is(#list,.bubble,input,select,.acts button){background:rgba(255,80,120,.1);border-color:rgba(255,80,120,.3)}
+html:not([data-theme]) select option{background:#12060c}
+html:not([data-theme]) .admin .bubble,html:not([data-theme]) #form button:not([type]){background:#ff4d6d;border-color:#ff4d6d;color:#fff}
+/* Neo-Brutalism */
+html[data-theme="neo"] body{background:#fff8e7;color:#111;font-family:"Space Mono",monospace}
+html[data-theme="neo"] a,html[data-theme="neo"] .meta{color:#111}
+html[data-theme="neo"] :is(#list,.bubble,input,select,button){background:#fff;color:#111;border:3px solid #111;border-radius:0;box-shadow:4px 4px 0 #111}
+html[data-theme="neo"] .admin .bubble{background:#ffe14d}
+html[data-theme="neo"] .badge{background:#ff7ab6;color:#111;border:2px solid #111;border-radius:0}
+html[data-theme="neo"] :is(button.on,#form button:not([type])){background:#ff7ab6}
+html[data-theme="neo"] #guest [data-p="github"]{background:#5ce1e6;color:#111}
+</style>
+<script>
+const TKEY="portfolio-theme-v2";
+function setTheme(t){
+  if(!["default","neo","cursor"].includes(t)) t="cursor";
+  const r=document.documentElement;
+  t==="default"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);
+  const sel=document.getElementById("theme"); if(sel) sel.value=t;
+}
+function savedTheme(){try{return localStorage.getItem(TKEY)}catch(e){return null}}
+setTheme(savedTheme());
+addEventListener("storage",e=>{if(e.key===TKEY)setTheme(e.newValue)});
+addEventListener("pageshow",()=>setTheme(savedTheme()));
+</script>
+</head>
+<body>
+<header><h2>Smart Talk</h2><a href="index.html">← Portofolio</a></header>
+<div id="list" style="display:grid;place-content:center;text-align:center;gap:12px">
+  <div style="font-size:56px">🤖</div>
+  <h1>Coming Soon</h1>
+  <p>Asisten AI portofolio Cima sedang disiapkan.</p>
+</div>
+<p style="text-align:center;font-size:12px;opacity:.7">© 2026 Cima (Rismatur Rahmi). All rights reserved.</p>
+</body>
+</html>
