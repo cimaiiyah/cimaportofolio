@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat Room | cima codes</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#141414;color:#eee;font:15px Inter,system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:auto;padding:16px;gap:12px}
+header,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+a{color:#ffd1dc}
+#list{flex:1;overflow-y:auto;border:1px solid #2c2c2c;border-radius:16px;padding:16px}
+.msg{display:flex;gap:10px;margin-bottom:16px}
+.msg img{width:40px;height:40px;border-radius:50%}
+.msg.admin{flex-direction:row-reverse;text-align:right}
+.meta{font-size:12px;color:#999;margin-bottom:4px}
+.bubble{background:#262626;border-radius:12px;padding:10px 14px;display:inline-block;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.admin .bubble{background:#ffb6c8;color:#111}
+.badge{border:1px solid #ffb6c8;color:#ffb6c8;border-radius:99px;padding:0 6px;margin-left:6px}
+.acts{margin-top:4px}
+button{cursor:pointer;border:1px solid #333;background:#222;color:#eee;border-radius:10px;padding:8px 14px;font:inherit}
+.acts button{padding:2px 8px;font-size:12px;margin-right:4px}
+button.on{border-color:#e0436b}
+#form{display:flex;gap:8px;flex:1}
+input{flex:1;min-width:0;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:10px;color:#eee;font:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h2>Chat Room</h2><a href="index.html">← Portofolio</a></header>
+<div id="list">Memuat…</div>
+<footer>
+  <div id="guest"><span>Login untuk ikut ngobrol:</span> <button data-p="google">Google</button> <button data-p="github">GitHub</button></div>
+  <form id="form" hidden><input id="text" maxlength="500" placeholder="Tulis pesan…" autocomplete="off" required><button>Kirim</button><button type="button" id="out">Keluar</button></form>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// GANTI hanya KEY_SB: publishable/anon key dari Supabase (bukan secret)
+const URL_SB = "https://yneyhfpczqiskrnsrhlz.supabase.co";
+const KEY_SB = "ANON-KEY-KAMU";
+const db = supabase.createClient(URL_SB, KEY_SB);
+const $ = id => document.getElementById(id);
+let user = null;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+async function load() {
+  const [m, a] = await Promise.all([
+    db.from("messages").select("*, reactions(user_id)").order("created_at", { ascending: false }).limit(100),
+    db.from("admins").select("user_id")
+  ]);
+  if (m.error || a.error) { $("list").textContent = "Gagal memuat chat. Cek URL, key, dan SQL."; return; }
+  const admins = a.data.map(x => x.user_id);
+  const list = $("list");
+  list.textContent = m.data.length ? "" : "Belum ada pesan.";
+  m.data.reverse().forEach(x => {
+    const isAdmin = admins.includes(x.user_id);
+    const row = el("div", "msg" + (isAdmin ? " admin" : ""));
+    const img = el("img"); img.src = x.avatar || "images/cima2.jpeg"; img.alt = "";
+    const box = el("div");
+    const meta = el("div", "meta", x.name + " · " + new Date(x.created_at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
+    if (isAdmin) meta.append(el("span", "badge", "ADMIN"));
+    const acts = el("div", "acts");
+    const mine = user && x.reactions.some(r => r.user_id === user.id);
+    const love = el("button", mine ? "on" : "", "❤️ " + x.reactions.length);
+    love.onclick = async () => {
+      if (!user) return alert("Login dulu ya");
+      if (mine) await db.from("reactions").delete().match({ message_id: x.id, user_id: user.id });
+      else await db.from("reactions").insert({ message_id: x.id });
+      load();
+    };
+    acts.append(love);
+    if (user && (user.id === x.user_id || admins.includes(user.id))) {
+      const del = el("button", "", "Hapus");
+      del.onclick = async () => { if (confirm("Hapus pesan ini?")) { await db.from("messages").delete().eq("id", x.id); load(); } };
+      acts.append(del);
+    }
+    box.append(meta, el("div", "bubble", x.body), acts);
+    row.append(img, box);
+    list.append(row);
+  });
+  list.scrollTop = list.scrollHeight;
+}
+
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () =>
+  db.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: location.origin + location.pathname } }));
+$("out").onclick = () => db.auth.signOut();
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const body = $("text").value.trim();
+  if (!body) return;
+  const { error } = await db.from("messages").insert({ body });
+  if (error) return alert("Gagal kirim: " + error.message);
+  $("text").value = ""; load();
+};
+db.auth.onAuthStateChange((_, s) => {
+  user = s ? s.user : null;
+  $("guest").hidden = !!user;
+  $("form").hidden = !user;
+  setTimeout(load);
+});
+db.channel("chat").on("postgres_changes", { event: "*", schema: "public" }, load).subscribe();
+</script>
+</body>
+</html>
