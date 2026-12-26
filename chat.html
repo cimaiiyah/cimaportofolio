@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chat Room | cima codes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#141414;color:#eee;font:15px Inter,system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:auto;padding:16px;gap:12px}
@@ -25,13 +26,23 @@ button.on{border-color:#e0436b}
 #form{display:flex;gap:8px;flex:1}
 input{flex:1;min-width:0;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:10px;color:#eee;font:inherit}
 [hidden]{display:none!important}
+button{transition:.2s}
+button:hover{transform:translateY(-2px);border-color:#ffb6c8}
+button:active{transform:scale(.96)}
+#guest{width:100%}
+#guest span{width:100%}
+#guest button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:600;padding:12px}
+#guest [data-p="google"]{background:#fff;color:#111}
+#guest [data-p="google"] i{color:#ea4335}
+#guest [data-p="github"]{background:#24292f;color:#fff}
+#form button[type="submit"],#form button:not([type]){background:#ffb6c8;border-color:#ffb6c8;color:#111;font-weight:600}
 </style>
 </head>
 <body>
 <header><h2>Chat Room</h2><a href="index.html">← Portofolio</a></header>
 <div id="list">Memuat…</div>
 <footer>
-  <div id="guest"><span>Login untuk ikut ngobrol:</span> <button data-p="google">Google</button> <button data-p="github">GitHub</button></div>
+  <div id="guest"><span>Login untuk ikut ngobrol:</span> <button data-p="google"><i class="fa-brands fa-google"></i> Google</button> <button data-p="github"><i class="fa-brands fa-github"></i> GitHub</button></div>
   <form id="form" hidden><input id="text" maxlength="500" placeholder="Tulis pesan…" autocomplete="off" required><button>Kirim</button><button type="button" id="out">Keluar</button></form>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
