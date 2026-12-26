@@ -64,9 +64,10 @@ setTheme(savedTheme());
 addEventListener("storage",e=>{if(e.key===TKEY)setTheme(e.newValue)});
 addEventListener("pageshow",()=>setTheme(savedTheme()));
 </script>
+<link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
-<header><h2>Chat Room</h2><select id="theme" aria-label="Tema" onchange="setTheme(this.value);try{localStorage.setItem(TKEY,this.value)}catch(e){}"><option value="default">Dark Rose</option><option value="neo">Neo-Brutalism</option><option value="cursor">Cursor Swarm</option></select><a href="index.html">← Portofolio</a></header>
+<header><h2>Chat Room</h2><select id="theme" aria-label="Tema" onchange="setTheme(this.value);try{localStorage.setItem(TKEY,this.value)}catch(e){}"><option value="default">Dark Rose</option><option value="neo">Neo-Brutalism</option><option value="cursor">Cursor Swarm</option></select><a href="index.html#home">← Portofolio</a></header>
 <div id="list">Memuat…</div>
 <footer>
   <div id="guest"><span>Login untuk ikut ngobrol:</span> <button data-p="google"><i class="fa-brands fa-google"></i> Google</button> <button data-p="github"><i class="fa-brands fa-github"></i> GitHub</button></div>
@@ -146,5 +147,6 @@ db.auth.onAuthStateChange((_, s) => {
 db.channel("chat").on("postgres_changes", { event: "*", schema: "public" }, load).subscribe();
 </script>
 <script>setTheme(savedTheme())</script>
+<script src="sidebar.js"></script>
 </body>
 </html>
