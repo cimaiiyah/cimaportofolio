@@ -24,3 +24,15 @@
   #real-site #service .container, #real-site #contact .container{width:100%;max-width:none;padding:0 40px;box-sizing:border-box}
   #real-site #service .container{padding:0}
 }
+
+/* Copyright & menu sampai bawah */
+.side-copy{display:none}
+.page-copy{text-align:center;padding:24px 16px;margin:0;font:13px Inter,sans-serif;opacity:.7}
+@media (min-width:1000px){
+  #real-site header{display:flex;flex-direction:column;padding-bottom:12px}
+  #real-site header .div-list{display:flex;flex-direction:column;flex:1}
+  #real-site header .ul-list{flex:1;justify-content:flex-start}
+  .side-copy{display:block;text-align:center;margin:10px 0 0;font:11px Inter,sans-serif;opacity:.6}
+  .page-copy{display:none}
+  #real-site #contact .container{padding:0 40px!important}
+}
