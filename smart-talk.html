@@ -63,14 +63,17 @@ setTheme(savedTheme());
 addEventListener("storage",e=>{if(e.key===TKEY)setTheme(e.newValue)});
 addEventListener("pageshow",()=>setTheme(savedTheme()));
 </script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
-<header><h2>Smart Talk</h2><a href="index.html">← Portofolio</a></header>
+<header><h2>Smart Talk</h2><a href="index.html#home">← Portofolio</a></header>
 <div id="list" style="display:grid;place-content:center;text-align:center;gap:12px">
   <div style="font-size:56px">🤖</div>
   <h1>Coming Soon</h1>
   <p>Asisten AI portofolio Cima sedang disiapkan.</p>
 </div>
 <p style="text-align:center;font-size:12px;opacity:.7">© 2026 Cima (Rismatur Rahmi). All rights reserved.</p>
+<script src="sidebar.js"></script>
 </body>
 </html>
