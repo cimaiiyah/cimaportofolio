@@ -55,6 +55,16 @@ body{height:auto;min-height:100dvh}
 .com:hover{transform:translateY(-6px)}
 .com h3{margin:6px 0}.com small{display:block;margin-top:14px;letter-spacing:2px;opacity:.7}.com p{line-height:1.6;opacity:.85}
 html[data-theme="neo"] .com{background:#fff;border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111}
+/* kartu brutalism */
+.grid{gap:26px;padding:4px 8px 10px 0}
+html .grid .com,html[data-theme] .grid .com{border:3px solid #000;border-radius:0;color:#fff;box-shadow:8px 8px 0 #000,8px 8px 0 2px #fff;animation:masuk .7s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .2s}
+html .grid .com:nth-child(1){background:#e5342b}
+html .grid .com:nth-child(2){background:#1f5eff;animation-delay:.18s}
+html .grid .com:nth-child(3){background:#7b2ff7;animation-delay:.36s}
+html .grid .com:hover{transform:translate(-4px,-6px) rotate(-1deg)}
+.com p,.com small{opacity:1}
+@keyframes masuk{from{opacity:0;transform:translateY(60px) rotate(4deg) scale(.9)}}
+@media (prefers-reduced-motion:reduce){html .grid .com{animation:none}}
 </style>
 <script>
 const TKEY="portfolio-theme-v2";
