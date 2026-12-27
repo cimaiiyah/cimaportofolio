@@ -19,7 +19,7 @@
     items.map(function (i) {
       return '<li' + (i[2] === here ? ' class="active"' : '') + '><i class="' + i[0] + '"></i><a href="' + i[2] + '">' + i[1] + '</a></li>';
     }).join("") +
-    '</ul></div><p class="side-copy">© 2026 Cima (Rismatur Rahmi).<br>All rights reserved.</p>';
+    '</ul></div><p class="side-copy">© 2026 Cima.<br>All rights reserved.</p>';
   var site = document.getElementById("real-site");
   if (!site) {
     document.body.classList.add("sub");
