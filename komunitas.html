@@ -50,21 +50,25 @@ html[data-theme="neo"] .badge{background:#ff7ab6;color:#111;border:2px solid #11
 html[data-theme="neo"] :is(button.on,#form button:not([type])){background:#ff7ab6}
 html[data-theme="neo"] #guest [data-p="github"]{background:#5ce1e6;color:#111}
 body{height:auto;min-height:100dvh}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.com{border:1px solid rgba(255,120,160,.35);border-radius:18px;padding:22px;transition:transform .25s}
-.com:hover{transform:translateY(-6px)}
-.com h3{margin:6px 0}.com small{display:block;margin-top:14px;letter-spacing:2px;opacity:.7}.com p{line-height:1.6;opacity:.85}
-html[data-theme="neo"] .com{background:#fff;border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111}
-/* kartu brutalism */
-.grid{gap:26px;padding:4px 8px 10px 0}
-html .grid .com,html[data-theme] .grid .com{border:3px solid #000;border-radius:0;color:#fff;box-shadow:8px 8px 0 #000,8px 8px 0 2px #fff;animation:masuk .7s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .2s}
-html .grid .com:nth-child(1){background:#e5342b}
-html .grid .com:nth-child(2){background:#1f5eff;animation-delay:.18s}
-html .grid .com:nth-child(3){background:#7b2ff7;animation-delay:.36s}
-html .grid .com:hover{transform:translate(-4px,-6px) rotate(-1deg)}
-.com p,.com small{opacity:1}
+/* kartu brutalism + titik ala MacBook */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;padding:4px 8px 10px 0}
+.com{display:flex;flex-direction:column;align-items:flex-start;padding:18px 20px 22px;color:#fff;border:3px solid #000;box-shadow:8px 8px 0 #000,8px 8px 0 2px #fff;animation:masuk .7s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .2s}
+.com:nth-child(1){background:#c9241c}
+.com:nth-child(2){background:#1a4fd6;animation-delay:.18s}
+.com:nth-child(3){background:#6a22dd;animation-delay:.36s}
+.com:hover{transform:translate(-4px,-6px) rotate(-1deg)}
+.com::before{content:"";width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:20px 0 0 #febc2e,40px 0 0 #28c840;margin-bottom:20px;flex:none}
+.com h3{margin:4px 0 10px;font-size:19px;line-height:1.3}
+.com small{letter-spacing:1px;font-weight:700}
+.com p{line-height:1.65;font-size:14px}
+.com p+p{margin-top:10px}
 @keyframes masuk{from{opacity:0;transform:translateY(60px) rotate(4deg) scale(.9)}}
-@media (prefers-reduced-motion:reduce){html .grid .com{animation:none}}
+@media (prefers-reduced-motion:reduce){.com{animation:none}}
+.back{display:inline-flex;align-items:flex-end;justify-content:center;width:100px;height:48px;padding-bottom:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64' preserveAspectRatio='none'%3E%3Cpath d='M28 60C13 60 3 52 3 41C3 31 11 24 21 24C22 14 31 8 41 10C47 3 56 2 64 4C74 6 81 11 83 19C87 16 94 16 99 19C105 22 107 27 106 31C113 33 117 39 117 45C117 54 109 60 98 60Z' fill='%23ffb6c8' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat;color:#111;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .2s,filter .2s}
+.back:hover{transform:translateY(-3px);filter:drop-shadow(0 5px 8px rgba(255,120,160,.55))}
+.back:active{transform:scale(.95)}
+.back:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html[data-theme="neo"] a.back{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64' preserveAspectRatio='none'%3E%3Cpath d='M28 60C13 60 3 52 3 41C3 31 11 24 21 24C22 14 31 8 41 10C47 3 56 2 64 4C74 6 81 11 83 19C87 16 94 16 99 19C105 22 107 27 106 31C113 33 117 39 117 45C117 54 109 60 98 60Z' fill='%23ff7ab6' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E");color:#111}
 </style>
 <script>
 const TKEY="portfolio-theme-v2";
@@ -83,9 +87,31 @@ addEventListener("pageshow",()=>setTheme(savedTheme()));
 <link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
-<header><h2>Komunitas</h2><a href="index.html#home">← Portofolio</a></header>
+<header><h2>Komunitas</h2><a class="back" href="index.html#home"><span aria-hidden="true">←</span>&nbsp;Portofolio</a></header>
 <p>Tempat aku belajar, berorganisasi, dan memberi dampak.</p>
-<div class="grid"><article class="com"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 14c3 0 5 2 5 5"/></svg><small>ANGGOTA</small><h3>GenRe</h3><p>Generasi Berencana: ruang remaja untuk bertumbuh, berbagi, dan merencanakan masa depan.</p></article><article class="com"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><small>AMBASSADOR</small><h3>GGSN</h3><p>Dipercaya menjadi Ambassador GGSN.</p></article><article class="com"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><small>ANGGOTA</small><h3>Organisasi Anti Narkoba</h3><p>Ikut bergerak mengajak generasi muda hidup sehat tanpa narkoba.</p></article></div>
+<div class="grid">
+<article class="com">
+<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 14c3 0 5 2 5 5"/></svg>
+<small>HUMAS · 2026–2028</small>
+<h3>Pengurus GenRe Pidie</h3>
+<p>Generasi Berencana (GenRe) membina remaja agar matang merencanakan pendidikan, karier, dan kehidupan berkeluarga, serta menjauhi pernikahan dini, seks pranikah, dan NAPZA.</p>
+<p>Sebagai Humas, aku mengelola informasi dan publikasi kegiatan, menjembatani komunikasi dengan masyarakat dan mitra, serta menjaga citra positif organisasi.</p>
+</article>
+<article class="com">
+<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+<small>AMBASSADOR</small>
+<h3>Ambassador GGSN</h3>
+<p>Dipercaya menjadi Ambassador untuk mewakili GGSN dan memperkenalkan nilai serta programnya kepada masyarakat, khususnya generasi muda.</p>
+<p>Peran ini mengasah kemampuanku berbicara di depan umum, membangun relasi, dan menjadi teladan yang bertanggung jawab.</p>
+</article>
+<article class="com">
+<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<small>ANGGOTA</small>
+<h3>Organisasi Anti Narkoba</h3>
+<p>Turut berperan dalam upaya pencegahan penyalahgunaan narkoba melalui edukasi dan ajakan hidup sehat kepada generasi muda.</p>
+<p>Aku percaya pencegahan berawal dari kepedulian, informasi yang benar, dan lingkungan pertemanan yang positif.</p>
+</article>
+</div>
 <script src="sidebar.js"></script>
 </body>
 </html>
