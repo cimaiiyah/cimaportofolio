@@ -49,6 +49,8 @@ html[data-theme="neo"] .admin .bubble{background:#ffe14d}
 html[data-theme="neo"] .badge{background:#ff7ab6;color:#111;border:2px solid #111;border-radius:0}
 html[data-theme="neo"] :is(button.on,#form button:not([type])){background:#ff7ab6}
 html[data-theme="neo"] #guest [data-p="github"]{background:#5ce1e6;color:#111}
+#sugg{display:flex;flex-wrap:wrap;gap:8px}
+#sugg button{font-size:13px}
 </style>
 <script>
 const TKEY="portfolio-theme-v2";
@@ -67,13 +69,37 @@ addEventListener("pageshow",()=>setTheme(savedTheme()));
 <link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
-<header><h2>Smart Talk</h2><a href="index.html#home">← Portofolio</a></header>
-<div id="list" style="display:grid;place-content:center;text-align:center;gap:12px">
-  <svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="margin:auto"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M2 13v3M22 13v3M9 17h6"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
-  <h1>Coming Soon</h1>
-  <p>Asisten AI portofolio Cima sedang disiapkan.</p>
-</div>
+<header><h2>Smart Talk</h2><button type="button" id="clear">Hapus riwayat</button></header>
+<div id="list"></div>
+<div id="sugg"><button>Siapa Cima?</button><button>Project apa saja yang dibuat?</button><button>Skill apa yang dikuasai?</button><button>Bagaimana cara kerja sama?</button></div>
+<footer><form id="form"><input id="text" maxlength="500" placeholder="Tanya Cima Bot…" autocomplete="off" required><button>Kirim</button></form></footer>
 <p style="text-align:center;font-size:12px;opacity:.7">© 2026 Cima (Rismatur Rahmi). All rights reserved.</p>
+<script>
+const $=id=>document.getElementById(id);
+let chat=[],busy=false;
+function add(role,text){
+  const row=document.createElement("div");row.className="msg"+(role==="user"?" admin":"");
+  const b=document.createElement("div");b.className="bubble";b.textContent=text.replace(/\*\*/g,"");
+  row.append(b);$("list").append(row);$("list").scrollTop=$("list").scrollHeight;return row;
+}
+function reset(){chat=[];$("list").textContent="";add("model","Hai! 👋 Aku Cima Bot. Mau tanya apa tentang Cima?")}
+async function ask(q){
+  if(busy||!q)return;busy=true;
+  add("user",q);chat.push({role:"user",text:q});
+  const wait=add("model","Sedang mengetik…");
+  try{
+    const r=await fetch("https://yneyhfpczqiskrnsrhlz.supabase.co/functions/v1/smart-talk",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_WuG1FyDKjuSVVUs7dWcFTw_5hKgtVUC"},body:JSON.stringify({messages:chat.slice(-9)})});
+    const d=await r.json();
+    if(!d.text)throw new Error(d.error||"Fitur belum siap.");
+    wait.remove();add("model",d.text);chat.push({role:"model",text:d.text});
+  }catch(e){wait.remove();chat.pop();add("model","Maaf: "+e.message)}
+  busy=false;
+}
+$("form").onsubmit=e=>{e.preventDefault();if(busy)return;const q=$("text").value.trim();$("text").value="";ask(q)};
+document.querySelectorAll("#sugg button").forEach(b=>b.onclick=()=>ask(b.textContent));
+$("clear").onclick=()=>{if(!busy)reset()};
+reset();
+</script>
 <script src="sidebar.js"></script>
 </body>
 </html>
